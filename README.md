@@ -1,45 +1,69 @@
 # Rochester and Buffalo Crime Analytics
 
-A Power BI project by **Daniel Shiferaw** exploring how reported offenses changed across Rochester and Buffalo, New York.
+A Power BI portfolio project by **Daniel Shiferaw** that examines changes in reported offenses across two New York cities.
 
-[View the one-page portfolio brief](Daniel_Shiferaw_Crime_Analytics_Portfolio.pdf) · [Download the Power BI project](Rochester_Buffalo_Crime_Application_Package.zip)
+[View the portfolio brief](Daniel_Shiferaw_Crime_Analytics_Portfolio.pdf) · [Download the Power BI project](Rochester_Buffalo_Crime_Application_Package.zip) · [View the report home page](Report_Home.jpg)
 
 ## Background
 
-The two cities publish records through separate public APIs and use different offense labels. I built a common reporting model that lets reviewers explore trends by city, time period, and offense group, with a street-level view for records with usable coordinates.
+Citywide totals can hide shifts in which offenses are being reported and where those reports are concentrated. I built this report to move from a citywide trend to the offense groups behind it, then to the patrol sections and districts where the reports were recorded.
 
 ## Questions I wanted to answer
 
-1. How did reported offenses change over one, two, and five years?
-2. Which offense groups account for the most reports in a selected period?
-3. Where were reported incidents concentrated?
+1. Which offense groups account for the long-term decline in reported volume?
+2. Do the one-, two-, and five-year comparisons tell the same story for each city?
+3. Which groups drive the change in a matched year-to-date window, and where should a reviewer look next?
 
-## Tools I used
+## Key findings
 
-**Power Query** to retrieve and standardize records, **Power BI and DAX** to model the data and compare time periods, and **Azure Maps** to explore incident locations.
+| Finding | Evidence in the saved report |
+| --- | --- |
+| Reported volume declined over the long term, with a large decline in burglary. | Combined annual records fell from **33,747 in 2011 to 19,392 in 2021 (42.5%)**. Burglary fell from **7,914 to 2,306 (70.9%)**. |
+| Vehicle offenses broke from the long-term pattern. | Combined vehicle offense records rose from **1,527 in 2019 to 2,746 in 2021 (+79.8%)**. The offense-mix chart shows a further spike around 2023. |
+| A recent decline can coexist with a higher multi-year baseline. | The two cities recorded **10,170 larceny/theft reports in 2025**, down **6.0%** from 2024 and **10.0%** from 2023. Buffalo recorded **6,299**, down **6.9%** from 2024 but up **12.4%** from 2020. |
+| Vehicle offenses recorded the largest absolute decline among named groups in the YTD snapshot. | The YTD cards show **14,520 versus 16,711 reports**, down **2,191 (13.1%)**. Vehicle offenses fell by **1,183**, and the *Unmapped* offense category added **823** records. Review source labels before interpreting the category shifts. |
 
 ## The analysis
 
-![Full Crime Trends dashboard with filters, KPI cards, city trend lines and an offense-group heatmap](Crime_Trends_Full_Page.jpg)
+### 1. Establish the long-term trend
 
-*Saved dashboard excerpt. The findings below describe the visible period in this view.*
+![Crime Trends dashboard showing the monthly city series and annual offense heatmap](Crime_Trends.jpg)
 
-| Key finding | What the report shows |
-| --- | --- |
-| Larceny and theft led the visible offense groups | It was the largest group in each of the nine months shown, from August 2018 through April 2019. |
-| Counts fell through early 2019, then increased | Across both cities, monthly reports fell from 2,454 in August 2018 to 1,381 in February 2019, then rose to 1,651 in April 2019. |
-| The full trend has recurring peaks | Both series show repeated rises and falls across the historical view. The Year-over-Year Pulse page compares equivalent months to help distinguish recurring patterns from changes over time. |
+The snapshot contains **388,861 offense records** and **388,723 reported cases**, with **98.0%** of offense records mapped. The heatmap shows how offense groups contributed to the annual totals. Treat the latest displayed year as partial unless its full reporting window has closed.
 
-## What I learned
+### 2. Compare the same offense across different time horizons
 
-The reporting scope matters as much as the chart. Rochester publishes Part I offenses in its mapped feed, while Buffalo's incident feed includes a broader range of categories. The report uses comparable time windows and offense filters to support closer comparisons.
+![Offense Group Trends dashboard filtered to larceny and theft](Offense_Group_Trends.jpg)
+
+The annual view uses completed calendar years and a shared cutoff across the cities. The Buffalo larceny/theft figures show why the baseline matters. The decline from 2024 looks different against the 2020 baseline.
+
+### 3. Account for the year-to-date change
+
+![Year-over-Year Pulse dashboard showing monthly comparisons and a YTD change breakdown](Year_Over_Year_Pulse.jpg)
+
+The line chart displays the selected months against the same months in the previous year. The KPI cards use the model's shared completed-month cutoff, so the visible **2025** selection on the trend chart does not date the KPI comparison. The breakdown lets a reviewer see which groups contributed to the change and flags records that still need offense classification.
+
+### 4. Drill into geography
+
+![Street Explorer dashboard filtered to Rochester's Goodman patrol section](Street_Explorer.jpg)
+
+The Goodman example shows **45,095 mapped offense records** for the selected reporting area across the available history. The map supports follow-up by area and offense group, while reporting-area counts reflect differences in area size, population, and reporting coverage.
+
+[View the extended reporting-area and offense-mix comparison](Extended_Street_Explorer.jpg)
+
+## Tools and semantic model
+
+![Star schema showing CrimeRecords, four dimensions, and the CrimeMeasures table](Semantic_Model.webp)
+
+**Power Query** retrieves and standardizes records from two public APIs. **Power BI** models offense records in the `CrimeRecords` fact table, with city, month, offense, and patrol dimensions on one-to-many relationships. A dedicated **DAX** measures table holds the record counts, distinct case counts, mapped coverage, and time comparisons. **Azure Maps** supports the geographic drill-down.
+
+Rochester's source covers Part I offenses. Buffalo publishes a broader incident feed. Counts describe records in those feeds, and comparisons are most useful for clearly defined offense groups and matched periods. *Unmapped* in the YTD matrix refers to offense classification. *Mapped Share* describes coordinate coverage.
 
 ## Open the report
 
-1. Download and fully extract the project ZIP using **Extract All** in Windows.
-2. Open **Rochester Buffalo Crime.pbip** in Power BI Desktop. Keep both project folders beside it.
-3. Select **Refresh** to load the public datasets. If prompted for data source credentials, choose **Anonymous**.
-4. Start with **Crime Trends**, then explore **Offense Group Trends**, **Year-over-Year Pulse**, and **Street Explorer**.
+1. Download and fully extract the project ZIP.
+2. Open `Rochester Buffalo Crime.pbip` in Power BI Desktop with both project folders beside it.
+3. Select **Refresh** to load the public datasets. If prompted for source credentials, choose **Anonymous**.
 
 ## Data sources
 
