@@ -20,7 +20,7 @@ The two cities publish records through separate public APIs and use different of
 
 ## The analysis
 
-![Crime Trends dashboard excerpt with Rochester and Buffalo monthly counts and a heatmap by offense group](Crime_Trends_Preview.jpg)
+![Full Crime Trends dashboard with filters, KPI cards, city trend lines and an offense-group heatmap](Crime_Trends_Full_Page.jpg)
 
 *Saved dashboard excerpt. The findings below describe the visible period in this view.*
 
